@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { createSearch } from '../../src/actl_graph_clues/static/search.js';
+import { createSearch } from '../../src/orberad_graph_clues/static/search.js';
 
 const settle = () => new Promise((resolve) => setImmediate(resolve));
 const refusal = (status, retryAfter = 0) =>
@@ -130,7 +130,7 @@ test('destroy drops the timer and the answer in flight', async () => {
 test('a refusing base is off for the rest of the page', async () => {
   for (const status of [403, 404, 501]) {
     // a module of its own stands for a page of its own
-    const page = await import(`../../src/actl_graph_clues/static/search.js?page=${status}`);
+    const page = await import(`../../src/orberad_graph_clues/static/search.js?page=${status}`);
     const one = setup(page.createSearch);
     one.search.query(['lantern']);
     await one.timers.run();

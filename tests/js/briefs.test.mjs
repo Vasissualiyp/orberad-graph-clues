@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-const { createBriefs } = await import('../../src/actl_graph_clues/static/briefs.js');
+const { createBriefs } = await import('../../src/orberad_graph_clues/static/briefs.js');
 
 const row = (id, extra = {}) => ({ id, kind: 'agent', state: 'working', since: 1, ...extra });
 const settle = () => new Promise((resolve) => setImmediate(resolve));

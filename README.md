@@ -1,6 +1,6 @@
-# actl-graph-clues
+# orberad-graph-clues
 
-Hint letters on the graph of [agentctl-core](https://github.com/Vasissualiyp/agentctl-core): pick a group, then an agent, from the
+Hint letters on the graph of [Orberad](https://github.com/Vasissualiyp/orberad): pick a group, then an agent, from the
 keyboard, and read what each agent is doing on the way.
 
 <img src="docs/screenshots/agents.png" width="800" alt="A picked group, zoomed, with a letter on each agent and a list of them beside the map">
@@ -17,41 +17,41 @@ keyboard, and read what each agent is doing on the way.
 
 ## What you need
 
-- [agentctl-core](https://github.com/Vasissualiyp/agentctl-core) with plugin interface 1.13 or newer (below 2).
+- [Orberad](https://github.com/Vasissualiyp/orberad) with plugin interface 1.13 or newer (below 2).
 - A keyboard. No program, service or Python package, and no other plugin.
 
 ## Install
 
-1. [Install agentctl-core](https://github.com/Vasissualiyp/agentctl-core#install).
+1. [Install Orberad](https://github.com/Vasissualiyp/orberad#install).
 2. Add the plugin. It shows what it reaches (nothing beyond the base's own routes) and asks before it installs:
 
    ```sh
-   actl plugin add https://github.com/Vasissualiyp/actl-graph-clues
+   orberad plugin add https://github.com/Vasissualiyp/orberad-graph-clues
    ```
 
-3. Restart the server and reload the page: `actl web restart`.
+3. Restart the server and reload the page: `orberad web restart`.
 4. See that it works: open the graph, click it and press `f`: letters appear on the groups.
 
 ### From a checkout
 
-Name the folder in the config file in place of `actl plugin add`, then restart the server:
+Name the folder in the config file in place of `orberad plugin add`, then restart the server:
 
 ```toml
 [plugins]
-paths = ["~/src/actl-graph-clues"]
+paths = ["~/src/orberad-graph-clues"]
 ```
 
 ### Update, switch off, remove
 
 ```sh
-actl plugin update graph-clues      # for a plugin added from git
-actl plugin disable graph-clues     # `actl plugin enable graph-clues` turns it on again
-actl plugin remove graph-clues      # keeps your settings; --purge deletes its stored data too
-actl web restart                    # after any of these
+orberad plugin update graph-clues      # for a plugin added from git
+orberad plugin disable graph-clues     # `orberad plugin enable graph-clues` turns it on again
+orberad plugin remove graph-clues      # keeps your settings; --purge deletes its stored data too
+orberad web restart                    # after any of these
 ```
 
 A checkout named in `[plugins] paths` is updated with `git pull` and removed by taking it out of the
-file. More: [plugins in agentctl-core](https://github.com/Vasissualiyp/agentctl-core/blob/main/docs/plugins.md).
+file. More: [plugins in Orberad](https://github.com/Vasissualiyp/orberad/blob/main/docs/plugins.md).
 
 ## Use it
 
@@ -126,10 +126,10 @@ draws groups in another shape needs to do nothing: the letters follow the shape 
 
 ## Development
 
-In a fresh clone, with a checkout of agentctl-core beside it:
+In a fresh clone, with a checkout of Orberad beside it:
 
     python -m venv .venv && . .venv/bin/activate
-    pip install -e '../agentctl-core[dev]'
+    pip install -e '../orberad[dev]'
     python -m playwright install chromium
     python -m pytest                    # Python and browser tests (needs tmux for one of them)
     node --test tests/js/*.test.mjs     # the browser code's own tests

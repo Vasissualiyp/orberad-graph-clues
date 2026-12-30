@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from agentctl_core.testing.plugins import contract
+from orberad.testing.plugins import contract
 
 from test_boot import booted
 

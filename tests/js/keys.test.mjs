@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { ALPHABET, createClues, labelsFor } from '../../src/actl_graph_clues/static/keys.js';
+import { ALPHABET, createClues, labelsFor } from '../../src/orberad_graph_clues/static/keys.js';
 
 const ids = (n, prefix = 'n') => Array.from({ length: n }, (_, i) => `${prefix}${i}`);
 const members = { g1: ids(30), g2: [] };
@@ -142,7 +142,7 @@ test('choose feeds a whole label', () => {
 
 test('the module is pure', () => {
   const source = readFileSync(
-    new URL('../../src/actl_graph_clues/static/keys.js', import.meta.url),
+    new URL('../../src/orberad_graph_clues/static/keys.js', import.meta.url),
     'utf8',
   );
   assert.doesNotMatch(source, /\bimport\b|\bdocument\b|\bwindow\b|Date\.now|Math\.random/);

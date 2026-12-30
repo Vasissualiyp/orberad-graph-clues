@@ -12,7 +12,7 @@ import pytest
 
 pytest.importorskip("playwright.sync_api")
 
-from agentctl_core.testing import browser
+from orberad.testing import browser
 from playwright.sync_api import expect
 
 from .conftest import App
@@ -35,7 +35,7 @@ _LETTER = """gid => {
 _COVERED = """() => parseFloat(document.querySelector('.clue-row')
   .closest('[style*="--clue-cover"]').style.getPropertyValue('--clue-cover'))"""
 
-_CAMERA = "() => JSON.parse(localStorage.getItem('actl.graph.view'))"
+_CAMERA = "() => JSON.parse(localStorage.getItem('orberad.graph.view'))"
 
 
 @contextmanager
@@ -43,7 +43,7 @@ def opened(app: App, size: Any = browser.DESKTOP, **options: Any) -> Iterator[An
     """A paired page that starts on the graph."""
     with browser.browser_page("chromium", size, "light", **options) as page:
         app.watches.append(browser.watch_console(page))
-        page.add_init_script("localStorage.setItem('actl.view', JSON.stringify('graph'))")
+        page.add_init_script("localStorage.setItem('orberad.view', JSON.stringify('graph'))")
         page.goto(app.server.pair_link)
         page.wait_for_url(re.compile(r"/app/agents"))
         page.locator(LAYER).wait_for(state="attached")

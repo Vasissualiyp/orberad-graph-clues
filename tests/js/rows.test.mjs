@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import * as R from '../../src/actl_graph_clues/static/rows.js';
+import * as R from '../../src/orberad_graph_clues/static/rows.js';
 
 const at = (minute) => `2026-01-01T10:${String(minute).padStart(2, '0')}:00Z`;
 const card = (sid, minute, extra = {}) => ({
@@ -226,7 +226,7 @@ test('ring hits, dimming and letter size', () => {
 
 test('the module is pure', () => {
   const source = readFileSync(
-    new URL('../../src/actl_graph_clues/static/rows.js', import.meta.url),
+    new URL('../../src/orberad_graph_clues/static/rows.js', import.meta.url),
     'utf8',
   );
   assert.doesNotMatch(source, /\bimport\b|\bdocument\b|\bwindow\b|Date\.now|Math\.random/);

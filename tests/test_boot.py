@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
-from agentctl_core import builtin
-from agentctl_core.kernel.boot import boot
-from agentctl_core.kernel.config import Config
-from agentctl_core.kernel.paths import Paths
+from orberad import builtin
+from orberad.kernel.boot import boot
+from orberad.kernel.config import Config
+from orberad.kernel.paths import Paths
 
-from actl_graph_clues import contributor
+from orberad_graph_clues import contributor
 
 
 def booted():

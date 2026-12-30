@@ -17,7 +17,7 @@ export function lacksSeams(ctx) {
     warned = true;
     const names = missing.join(', ');
     console.warn(
-      `graph-clues: this agentctl-core lacks the graph seams (${names}); hint letters are off`,
+      `graph-clues: this orberad lacks the graph seams (${names}); hint letters are off`,
     );
   }
   return true;

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import * as F from '../../src/actl_graph_clues/static/filter.js';
+import * as F from '../../src/orberad_graph_clues/static/filter.js';
 
 const card = (ref, extra = {}) => ({ ref, sid: ref, host: 'box1', kind: 'claude', ...extra });
 const agent = (id, extra) => {
@@ -179,7 +179,7 @@ test('a departed agent leaves the sets', () => {
 
 test('the module is pure', () => {
   const source = readFileSync(
-    new URL('../../src/actl_graph_clues/static/filter.js', import.meta.url),
+    new URL('../../src/orberad_graph_clues/static/filter.js', import.meta.url),
     'utf8',
   );
   assert.doesNotMatch(source, /\bimport\b|\bdocument\b|\bwindow\b|Date\.now|Math\.random/);

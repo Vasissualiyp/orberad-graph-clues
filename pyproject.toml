@@ -3,7 +3,7 @@ requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [project]
-name = "actl-graph-clues"
+name = "orberad-graph-clues"
 version = "0.1.0"
 description = "Hint letters on the graph: pick a group, then an agent, from the keyboard."
 readme = "README.md"
@@ -13,7 +13,7 @@ requires-python = ">=3.11"
 dependencies = []
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/actl_graph_clues"]
+packages = ["src/orberad_graph_clues"]
 
 [tool.ruff]
 line-length = 100

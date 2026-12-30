@@ -3,7 +3,7 @@ import { test } from 'node:test';
 
 import { fakeContext, fakePanel, fakeSdk } from './fakes.mjs';
 
-const load = (name) => import(`../../src/actl_graph_clues/static/${name}`);
+const load = (name) => import(`../../src/orberad_graph_clues/static/${name}`);
 const { register } = await load('index.js');
 const { createInstance, seamsMissing } = await load('layer.js');
 

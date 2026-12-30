@@ -13,7 +13,7 @@ import pytest
 
 pytest.importorskip("playwright.sync_api")
 
-from agentctl_core.testing import browser, plugins, web
+from orberad.testing import browser, plugins, web
 from playwright.sync_api import expect
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -38,7 +38,7 @@ def test_letters_over_real_agents(isolated: Path, real_tmux_bin: str, tmp_path: 
     refs = {start(tmp_path)["ref"], start(tmp_path)["ref"]}
     with web.ServerProcess() as server, browser.browser_page() as page:
         watch = browser.watch_console(page)
-        page.add_init_script("localStorage.setItem('actl.view', JSON.stringify('graph'))")
+        page.add_init_script("localStorage.setItem('orberad.view', JSON.stringify('graph'))")
         page.goto(server.pair_link)
         page.wait_for_url(re.compile(r"/app/agents"))
         expect(page.locator(".graph-svg .nd")).to_have_count(2)

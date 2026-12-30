@@ -12,17 +12,17 @@ import pytest
 
 pytest.importorskip("playwright.sync_api")
 
-from agentctl_core.testing import browser, web
+from orberad.testing import browser, web
 
 SRC = Path(__file__).resolve().parents[2] / "src"
-ENTRY = "actl_graph_clues:contributor"
+ENTRY = "orberad_graph_clues:contributor"
 
 _FETCH = """async ([path, body]) => {
   const session = await (await fetch('/api/session')).json();
   const init = body === null ? {} : {
     method: 'POST',
-    headers: {'content-type': 'application/json', 'x-actl-csrf': session.csrf,
-              'x-actl-via': 'click'},
+    headers: {'content-type': 'application/json', 'x-orberad-csrf': session.csrf,
+              'x-orberad-via': 'click'},
     body: JSON.stringify(body),
   };
   const answer = await fetch(path, init);
@@ -63,7 +63,7 @@ class App:
 @pytest.fixture
 def app(isolated: Path) -> Iterator[App]:
     path = os.pathsep.join(filter(None, [str(SRC), os.environ.get("PYTHONPATH", "")]))
-    env = {"ACTL_CONTRIB": ENTRY, "PYTHONPATH": path}
+    env = {"ORBERAD_CONTRIB": ENTRY, "PYTHONPATH": path}
     with web.ServerProcess("--fixture", "--seed", "0", "--clock", "manual", env=env) as server:
         running = App(server)
         yield running
