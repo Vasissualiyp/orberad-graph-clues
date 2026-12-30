@@ -1,0 +1,26 @@
+manifest = 1
+id = "graph-clues"
+name = "Graph clues"
+version = "0.1.0"
+description = "Hint letters on the graph: pick a group, then an agent, from the keyboard."
+license = "AGPL-3.0-or-later"
+
+[requires]
+core = ">=1.13,<2"
+
+[optional]
+
+[python]
+dependencies = []
+
+[system]
+commands = []
+services = []
+
+[uses]
+network = []
+files = []
+programs = []
+
+[entry]
+python = "actl_graph_clues:contributor"

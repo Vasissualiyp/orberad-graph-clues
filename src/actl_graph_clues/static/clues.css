@@ -1,0 +1,386 @@
+/* Hint letters: the brief list beside the map, and the letters, tags and rings drawn on it. */
+
+/* Short rules stand on one line, which the formatter would undo. */
+/* prettier-ignore */
+@media all {
+
+/* Hues between those of the states, so that a ring is never read as a state. */
+:root {
+  --clue-1: #c2177a; --clue-2: #b85600; --clue-3: #8a7400;
+  --clue-4: #4d7c00; --clue-5: #00806a; --clue-6: #9c1ab0;
+  --clue-7: #1b1f2a; --clue-8: #4b3fd6; --clue-ink: #ffffff;
+}
+
+[data-theme='dark'] {
+  --clue-1: #ff4fa3; --clue-2: #ff8c1a; --clue-3: #ffe033;
+  --clue-4: #a6e22e; --clue-5: #2ee6c0; --clue-6: #e040fb;
+  --clue-7: #f2f4f8; --clue-8: #8c84ff; --clue-ink: #0a0c11;
+}
+
+/* On the map. The colour of one letter, tag or ring is its --rc. The text rules start with `svg`
+   so that they weigh more than the graph's own rule for every text in it. */
+.clue-letter,
+.clue-tag,
+.clue-ring,
+.clue-halo { pointer-events: none; user-select: none; }
+
+svg text.clue-letter {
+  fill: var(--rc, var(--muted));
+  fill-opacity: 0.55;
+  stroke: var(--bg);
+  stroke-width: 5px;
+  stroke-opacity: 0.8;
+  paint-order: stroke;
+  vector-effect: non-scaling-stroke;
+  font-family: var(--font-ui);
+  font-weight: 800;
+  text-anchor: middle;
+  dominant-baseline: central;
+  text-transform: uppercase;
+}
+
+.clue-tag rect { fill: var(--rc, var(--accent)); stroke: var(--bg); stroke-width: 1.5px; }
+
+svg .clue-tag text {
+  fill: var(--clue-ink);
+  font: 700 12px var(--font-mono);
+  text-anchor: middle;
+  dominant-baseline: central;
+  text-transform: uppercase;
+}
+
+.clue-typed { opacity: 0.45; }
+
+.clue-ring,
+.clue-halo {
+  fill: none;
+  stroke: var(--rc, var(--accent));
+  stroke-width: 3px;
+  vector-effect: non-scaling-stroke;
+  transition: stroke-width 0.12s var(--ease);
+}
+
+.clue-halo { stroke: var(--bg); stroke-width: 6px; }
+.clue-ring.hot { stroke-width: 5px; filter: drop-shadow(0 0 7px var(--rc, var(--accent))); }
+.clue-halo.hot { stroke-width: 8px; }
+[data-filter='typing'] :is(.clue-tag, .clue-ring, .clue-halo) { opacity: 0.5; }
+
+/* Shift held: the letters are outlines. */
+[data-shift] .clue-letter {
+  fill: var(--bg);
+  fill-opacity: 0.6;
+  stroke: var(--rc, var(--muted));
+  stroke-width: 2px;
+  stroke-opacity: 1;
+  paint-order: normal;
+}
+
+[data-shift] .clue-tag rect {
+  fill: var(--bg);
+  stroke: var(--rc, var(--accent));
+  stroke-width: 2px;
+}
+
+[data-shift] .clue-tag text { fill: var(--text); }
+
+/* The hint where there is no list. */
+.clue-hint {
+  position: absolute;
+  z-index: 6;
+  top: var(--s3);
+  left: calc((100% - var(--clue-cover, 0px)) / 2);
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - var(--clue-cover, 0px) - var(--s5));
+  padding: var(--s1) var(--s3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-full);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--muted);
+  font: var(--t-sm) / var(--lh-sm) var(--font-ui);
+  text-align: center;
+  pointer-events: none;
+}
+
+/* The list. */
+.clue-brief {
+  position: absolute;
+  z-index: 6;
+  top: var(--s3);
+  right: calc(var(--clue-cover, 0px) + var(--s3));
+  bottom: calc(var(--s3) + 56px);
+  width: clamp(300px, 36%, 400px);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  text-align: left;
+}
+
+.clue-brief[data-phone] {
+  top: auto;
+  right: var(--s2);
+  bottom: var(--s2);
+  left: var(--s2);
+  width: auto;
+  max-height: 45%;
+}
+
+/* A phone strip has room for a few rows only if each is short: letter, first line and headline.
+   Cancel goes too, since the close button does the same. */
+.clue-brief[data-phone] :is(.clue-say, .clue-more, .clue-meta, .clue-icon, .clue-foot .btn:not(.primary)) { display: none; }
+.clue-brief[data-phone] .clue-foot:not(:has(.primary)) { display: none; }
+.clue-brief[data-phone] .clue-side { width: auto; }
+.clue-brief[data-phone] .clue-row { padding: var(--s1) var(--s2); }
+.clue-brief[data-phone] .clue-title { -webkit-line-clamp: 1; line-clamp: 1; }
+
+.clue-head h2,
+.clue-chip,
+.clue-attn,
+.clue-pj,
+.clue-v,
+.clue-meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* two lines at most */
+.clue-title,
+.clue-line:is([data-k='ALLOW?'], [data-k='ASKS'], [data-k='LIMIT'], [data-k='ERROR']) .clue-v,
+.clue-line:is([data-k='BG'], [data-k='NOW'], [data-k='TASK']) .clue-v {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.clue-count,
+.clue-say,
+.clue-filter-hint,
+.clue-l1,
+.clue-line,
+.clue-meta { font-size: var(--t-xs); line-height: var(--lh-xs); }
+
+.clue-count,
+.clue-say,
+.clue-filter-hint,
+.clue-pj,
+.clue-age,
+.clue-k,
+.clue-meta,
+.clue-title.ph { color: var(--muted); }
+
+.clue-count,
+.clue-word,
+.clue-pj,
+.clue-age { white-space: nowrap; }
+
+.clue-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s1) var(--s2);
+  padding: var(--s2) var(--s3);
+  border-bottom: 1px solid var(--border);
+}
+
+.clue-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--g, var(--muted));
+}
+
+.clue-head h2 { min-width: 0; font-size: var(--t-md); font-weight: 600; }
+
+.clue-chip {
+  max-width: 12em;
+  padding: 0 var(--s2);
+  border-radius: var(--r-full);
+  background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+  font: 600 var(--t-xs) / var(--lh-xs) var(--font-mono);
+}
+
+.clue-close { margin-left: auto; }
+.clue-say { flex-basis: 100%; }
+
+.clue-say-shift,
+[data-shift] .clue-say-plain { display: none; }
+[data-shift] .clue-say-shift { display: inline; }
+.clue-filter-bar { flex-basis: 100%; }
+
+.clue-filter {
+  width: 100%;
+  padding: var(--s1) var(--s2);
+  border: 1px solid var(--border-control);
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  color: var(--text);
+  font: var(--t-sm) / var(--lh-sm) var(--font-mono);
+}
+
+.clue-filter.bad { border-color: var(--w-error); }
+.clue-filter-hint { min-height: var(--lh-xs); margin-top: var(--s1); }
+
+.clue-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+  overflow: auto;
+  margin: 0;
+  padding: var(--s2);
+  list-style: none;
+}
+
+.clue-row {
+  display: flex;
+  flex: none;
+  gap: var(--s2);
+  align-items: flex-start;
+  padding: var(--s2);
+  border-left: 4px solid var(--rc);
+  border-radius: var(--r-sm);
+  background: color-mix(in srgb, var(--rc) 7%, var(--surface));
+  cursor: pointer;
+  user-select: none;
+}
+
+.clue-row:hover,
+.clue-row.hot {
+  background: color-mix(in srgb, var(--rc) 16%, var(--surface));
+  box-shadow: inset 0 0 0 1.5px var(--rc);
+}
+
+.clue-row.dim { opacity: 0.35; }
+
+.clue-side {
+  flex: none;
+  width: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.clue-key {
+  min-width: 28px;
+  height: 24px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: var(--rc);
+  color: var(--clue-ink);
+  font: 800 14px/24px var(--font-mono);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.clue-key b { opacity: 0.45; }
+.clue-key i { font-style: normal; }
+
+[data-shift] .clue-key {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 2px var(--rc);
+  color: var(--text);
+}
+
+/* The colour of a state, for the ring of the icon and for the word. */
+.clue-brief .s-working { --w: var(--w-working); }
+.clue-brief .s-needs_permission { --w: var(--w-needs_permission); }
+.clue-brief .s-waiting_input { --w: var(--w-waiting_input); }
+.clue-brief .s-done { --w: var(--w-done); }
+.clue-brief .s-error { --w: var(--w-error); }
+.clue-brief .s-limited { --w: var(--w-limited); }
+.clue-brief .s-background { --w: var(--w-background); }
+.clue-brief .s-idle { --w: var(--w-idle); }
+.clue-brief .s-dead { --w: var(--w-dead); }
+.clue-icon { width: 40px; height: 40px; }
+.clue-icon-ring { fill: none; stroke: var(--w, var(--w-idle)); stroke-width: 2.6px; }
+.clue-icon:is(.s-working, .s-background, .s-limited) .clue-icon-ring { stroke-dasharray: 6 4; }
+.clue-icon:is(.s-idle, .s-dead) .clue-icon-ring { stroke-dasharray: 2 3; opacity: 0.5; }
+.clue-icon-disc { fill: var(--w-idle); }
+
+.clue-icon-rhombus {
+  fill: color-mix(in srgb, var(--pc, var(--accent)) 24%, var(--surface));
+  stroke: var(--pc, var(--accent));
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.clue-icon-text {
+  fill: var(--text);
+  font: 800 12px var(--font-mono);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.clue-main { flex: 1; min-width: 0; }
+.clue-l1 { display: flex; align-items: baseline; gap: var(--s2); }
+
+.clue-l1 > :empty,
+.clue-title:empty,
+.clue-more:empty,
+.clue-meta:empty { display: none; }
+.clue-sid { font: 600 var(--t-sm) / var(--lh-sm) var(--font-mono); }
+.clue-word { color: var(--w, var(--w-idle)); }
+
+.clue-pj { min-width: 0; max-width: 9em; }
+.clue-attn {
+  min-width: 0;
+  padding: 0 6px;
+  border-radius: var(--r-full);
+  background: var(--surface-2);
+}
+
+.clue-age { margin-left: auto; }
+.clue-title { font-size: var(--t-sm); font-weight: 600; line-height: var(--lh-sm); }
+.clue-title.ph { font-weight: 400; }
+
+.clue-more {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: var(--s1);
+}
+
+.clue-line { display: flex; gap: var(--s2); }
+
+.clue-k {
+  flex: none;
+  width: 48px;
+  font: 700 10px / var(--lh-xs) var(--font-mono);
+  letter-spacing: 0.05em;
+}
+
+.clue-v { min-width: 0; }
+.clue-line.blk .clue-v { color: var(--w-needs_permission); }
+.clue-line:is(.bad, .err) .clue-v { color: var(--w-error); }
+.clue-line.ld .clue-v { color: var(--muted); font-style: italic; }
+.clue-meta { margin-top: 2px; }
+
+.clue-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  padding: var(--s2) var(--s3);
+  border-top: 1px solid var(--border);
+}
+
+.clue-foot .btn { flex: 1 1 auto; white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .clue-ring,
+  .clue-halo {
+    transition: none;
+  }
+}
+
+}
