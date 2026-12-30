@@ -1,5 +1,7 @@
 # orberad-graph-clues
 
+<img src="docs/orberad.svg" align="right" width="72" alt="The logo of Orberad">
+
 Hint letters on the graph of [Orberad](https://github.com/Vasissualiyp/orberad): pick a group, then an agent, from the
 keyboard, and read what each agent is doing on the way.
 
